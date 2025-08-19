@@ -1,0 +1,19 @@
+[Unit]
+Description=Update /etc/motd with current weather
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=root
+EnvironmentFile=-/etc/default/weather
+# PATH explicit (unele distribuții pornesc serviciile cu PATH minim)
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/bin
+# Rulează scriptul prin bash ca să nu depindem de shebang/interpreter handling
+ExecStart=/bin/bash -lc '/usr/local/sbin/weather.sh'
+StandardOutput=journal+console
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target
